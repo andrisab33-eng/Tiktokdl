@@ -1,1 +1,188 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth motion-reduce:scroll-auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="TikDL: unduh video TikTok tanpa watermark atau audio MP3-nya. Gratis, tanpa akun, cukup tempel tautan.">
+  <title>TikDL - Unduh video TikTok tanpa watermark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+        document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: {
+        sans: ['"Work Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Outfit', '"Work Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      } } }
+    };
+  </script>
+  <style>
+    button, summary, a { cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+    :focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .dark :focus-visible { outline-color: #a5b4fc; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(180deg); }
+    .soft { box-shadow: 0 1px 2px rgba(49,46,129,.06), 0 8px 24px rgba(49,46,129,.07); }
+    .dark .soft { box-shadow: none; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body class="bg-[#F7F6FD] font-sans text-base leading-normal text-indigo-950 antialiased dark:bg-[#12121A] dark:text-slate-100">
 
+  <header class="sticky top-0 z-10 border-b border-indigo-100 bg-[#F7F6FD]/90 backdrop-blur dark:border-slate-800 dark:bg-[#12121A]/90">
+    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
+      <a href="#" class="font-display text-xl font-semibold">TikDL</a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex dark:text-slate-300" aria-label="Utama">
+        <a href="#cara" class="hover:text-indigo-700 dark:hover:text-indigo-300">Cara pakai</a>
+        <a href="#format" class="hover:text-indigo-700 dark:hover:text-indigo-300">Format</a>
+        <a href="#faq" class="hover:text-indigo-700 dark:hover:text-indigo-300">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="theme" type="button" aria-label="Ganti tema"
+          class="grid size-11 place-items-center rounded-xl text-slate-600 transition-colors duration-200 hover:bg-indigo-100 dark:text-slate-300 dark:hover:bg-slate-800">
+          <span class="dark:hidden" data-icon="moon"></span>
+          <span class="hidden dark:block" data-icon="sun"></span>
+        </button>
+        <a href="#unduh" class="inline-flex h-11 items-center rounded-xl bg-indigo-600 px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-indigo-700">Mulai unduh</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="unduh" class="mx-auto max-w-5xl scroll-mt-20 px-4 pb-16 pt-12 sm:pt-20">
+      <div class="mx-auto max-w-2xl text-center">
+        <h1 class="font-display text-4xl font-semibold leading-tight sm:text-5xl">Unduh video TikTok tanpa watermark</h1>
+        <p class="mt-4 text-lg text-slate-600 dark:text-slate-300">Tempel tautan video, pilih format, lalu simpan ke perangkatmu. Tanpa akun.</p>
+      </div>
+
+      <div class="mx-auto mt-10 max-w-2xl">
+        <form id="form" class="soft rounded-2xl border border-indigo-100 bg-white p-4 sm:p-6 dark:border-slate-800 dark:bg-slate-900" novalidate>
+          <label for="url" class="mb-2 block text-sm font-medium">Tautan video TikTok</label>
+          <input id="url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+            placeholder="https://vt.tiktok.com/..." aria-describedby="url-help"
+            class="h-14 w-full rounded-xl border border-slate-300 bg-white px-4 text-base placeholder:text-slate-500 focus:border-indigo-600 dark:border-slate-700 dark:bg-slate-950 dark:placeholder:text-slate-400">
+          <p id="url-help" class="mt-2 text-sm text-slate-600 dark:text-slate-400">Mendukung tiktok.com, vt.tiktok.com, dan vm.tiktok.com.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button id="paste" type="button"
+              class="inline-flex h-12 items-center gap-2 rounded-xl border border-slate-300 px-4 text-sm font-medium transition-colors duration-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">
+              <span data-icon="clipboard"></span>Tempel
+            </button>
+            <button id="clear" type="button" hidden
+              class="inline-flex h-12 items-center gap-2 rounded-xl border border-slate-300 px-4 text-sm font-medium transition-colors duration-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">
+              <span data-icon="x"></span>Hapus
+            </button>
+            <button id="submit" type="submit"
+              class="inline-flex h-12 min-w-[10rem] flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-base font-medium text-white transition-colors duration-200 hover:bg-indigo-700 disabled:opacity-60">
+              <span data-icon="download"></span><span id="submit-label">Download</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="error" role="alert" hidden
+          class="mt-4 flex gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200">
+          <span data-icon="alert"></span><p id="error-text"></p>
+        </div>
+
+        <section id="skeleton" hidden aria-hidden="true"
+          class="soft mt-6 flex flex-col gap-4 rounded-2xl border border-indigo-100 bg-white p-3 motion-safe:animate-pulse sm:flex-row dark:border-slate-800 dark:bg-slate-900">
+          <div class="mx-auto aspect-[9/16] w-full max-w-[200px] rounded-xl bg-slate-200 sm:mx-0 dark:bg-slate-800"></div>
+          <div class="flex-1 space-y-3 py-2">
+            <div class="h-4 w-1/3 rounded bg-slate-200 dark:bg-slate-800"></div>
+            <div class="h-4 w-4/5 rounded bg-slate-200 dark:bg-slate-800"></div>
+            <div class="h-12 w-full rounded-xl bg-slate-200 dark:bg-slate-800"></div>
+            <div class="h-12 w-full rounded-xl bg-slate-200 dark:bg-slate-800"></div>
+          </div>
+        </section>
+
+        <section id="result" hidden aria-live="polite"
+          class="soft mt-6 flex flex-col gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:flex-row dark:border-slate-800 dark:bg-slate-900"></section>
+      </div>
+    </section>
+
+    <section id="cara" class="mx-auto max-w-5xl scroll-mt-20 px-4 py-16">
+      <h2 class="font-display text-3xl font-semibold">Cara pakai</h2>
+      <ol class="mt-8 grid gap-4 sm:grid-cols-3">
+        <li class="soft rounded-2xl border border-indigo-100 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <span class="font-display text-sm font-semibold text-indigo-700 dark:text-indigo-300">Langkah 1</span>
+          <h3 class="mt-2 font-display text-xl font-medium">Salin tautan</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Di aplikasi TikTok, buka video lalu pilih Bagikan dan Salin tautan.</p>
+        </li>
+        <li class="soft rounded-2xl border border-indigo-100 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <span class="font-display text-sm font-semibold text-indigo-700 dark:text-indigo-300">Langkah 2</span>
+          <h3 class="mt-2 font-display text-xl font-medium">Tempel di TikDL</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Tekan Tempel atau isi kolom manual, lalu tekan Download.</p>
+        </li>
+        <li class="soft rounded-2xl border border-indigo-100 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <span class="font-display text-sm font-semibold text-indigo-700 dark:text-indigo-300">Langkah 3</span>
+          <h3 class="mt-2 font-display text-xl font-medium">Pilih dan simpan</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Pilih video atau audio. Filenya langsung tersimpan ke perangkatmu.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="format" class="mx-auto max-w-5xl scroll-mt-20 px-4 py-16">
+      <h2 class="font-display text-3xl font-semibold">Format unduhan</h2>
+      <dl class="mt-8 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-2xl border border-indigo-100 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <dt class="font-display text-xl font-medium">Video tanpa watermark</dt>
+          <dd class="mt-2 text-slate-600 dark:text-slate-300">File MP4 bersih, tanpa logo TikTok dan nama akun di pojok video.</dd>
+        </div>
+        <div class="rounded-2xl border border-indigo-100 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <dt class="font-display text-xl font-medium">Video dengan watermark</dt>
+          <dd class="mt-2 text-slate-600 dark:text-slate-300">Versi asli dari TikTok. Tampil hanya jika sumber menyediakannya untuk video itu.</dd>
+        </div>
+        <div class="rounded-2xl border border-indigo-100 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <dt class="font-display text-xl font-medium">Audio MP3</dt>
+          <dd class="mt-2 text-slate-600 dark:text-slate-300">Ambil suara atau musik dari video sebagai file audio.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="faq" class="mx-auto max-w-3xl scroll-mt-20 px-4 py-16">
+      <h2 class="font-display text-3xl font-semibold">Pertanyaan umum</h2>
+      <div class="mt-8 divide-y divide-indigo-100 rounded-2xl border border-indigo-100 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+        <details class="group p-5">
+          <summary class="flex min-h-11 items-center justify-between gap-4 font-medium">Kenapa video saya tidak ditemukan?
+            <svg class="chev size-5 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Video yang privat, sudah dihapus, atau dibatasi di wilayahmu tidak bisa diambil. Pastikan tautannya masih bisa dibuka tanpa login.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex min-h-11 items-center justify-between gap-4 font-medium">Apakah perlu akun atau aplikasi tambahan?
+            <svg class="chev size-5 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Tidak. TikDL berjalan di browser, di ponsel maupun komputer.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex min-h-11 items-center justify-between gap-4 font-medium">Di mana file hasil unduhan tersimpan?
+            <svg class="chev size-5 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Di folder unduhan bawaan browser kamu, biasanya bernama Downloads atau Unduhan.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex min-h-11 items-center justify-between gap-4 font-medium">Apakah boleh dipakai ulang?
+            <svg class="chev size-5 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Hak cipta tetap milik pembuat video. Unduh hanya konten milikmu atau yang kamu punya izin untuk menyimpannya.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-indigo-100 dark:border-slate-800">
+    <div class="mx-auto max-w-5xl px-4 py-8 text-sm text-slate-600 dark:text-slate-400">
+      TikDL tidak berafiliasi dengan TikTok atau ByteDance. Semua merek dagang milik pemiliknya masing-masing.
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+  </html>
