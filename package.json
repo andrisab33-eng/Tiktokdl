@@ -1,1 +1,21 @@
-
+{
+  "name": "tiktokdl-web",
+  "version": "3.0.0",
+  "description": "TikTok video downloader: web UI + Koa API with download proxy.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "dependencies": {
+    "btch-downloader": "^2.3.2",
+    "koa": "^2.11.0",
+    "koa-logger": "^3.2.1",
+    "koa-ratelimit": "^4.2.1",
+    "koa-response-time": "^2.1.0",
+    "koa-router": "^7.4.0",
+    "koa-static": "^5.0.0"
+  }
+}
